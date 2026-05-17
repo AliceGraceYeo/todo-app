@@ -1,0 +1,16 @@
+<div class="page">
+  <a routerLink="/" class="retour">← Retour à la liste</a>
+
+  <div *ngIf="tache; else nonTrouvee">
+    <h1>{{ tache.titre }}</h1>
+    <span class="statut" [class.fait]="tache.terminee">
+      {{ tache.terminee ? 'Terminée' : 'En cours' }}
+    </span>
+    <p class="description">{{ tache.description || 'Aucune description.' }}</p>
+    <p class="date">Créée le {{ tache.dateCreation | date:'dd/MM/yyyy' }}</p>
+  </div>
+
+  <ng-template #nonTrouvee>
+    <p>Tâche introuvable.</p>
+  </ng-template>
+</div>

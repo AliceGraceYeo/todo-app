@@ -1,0 +1,14 @@
+<div class="page">
+  <a routerLink="/" class="retour">← Retour</a>
+  <h1>Nouvelle tâche</h1>
+
+  <div class="formulaire">
+    <label>Titre *</label>
+    <input [(ngModel)]="titre" placeholder="Ex: Apprendre le routing Angular" />
+
+    <label>Description</label>
+    <textarea [(ngModel)]="description" placeholder="Détails optionnels..."></textarea>
+
+    <button (click)="soumettre()" [disabled]="!titre.trim()">Ajouter la tâche</button>
+  </div>
+</div>

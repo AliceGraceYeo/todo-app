@@ -1,0 +1,17 @@
+<div class="page">
+  <div class="entete">
+    <h1>Mes tâches</h1>
+    <a routerLink="/ajouter" class="btn-ajouter">+ Nouvelle tâche</a>
+  </div>
+
+  <p *ngIf="taches.length === 0" class="vide">Aucune tâche pour l'instant !</p>
+
+  <div class="tache-card" *ngFor="let tache of taches" [class.terminee]="tache.terminee">
+    <input type="checkbox" [checked]="tache.terminee" (change)="basculer(tache.id)">
+    <div class="tache-info">
+      <a [routerLink]="['/tache', tache.id]" class="tache-titre">{{ tache.titre }}</a>
+      <span class="tache-date">{{ tache.dateCreation | date:'dd/MM/yyyy' }}</span>
+    </div>
+    <button class="btn-supprimer" (click)="supprimer(tache.id)">✕</button>
+  </div>
+</div>
